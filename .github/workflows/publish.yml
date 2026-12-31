@@ -1,4 +1,4 @@
-name: Pack Kanti.Net
+name: Publish Kanti.Net
 on: {workflow_dispatch: {}, push: {branches: [kanti-net]}}
 permissions: {contents: read}
 jobs:
@@ -38,3 +38,18 @@ jobs:
           dotnet add package Kanti.Net --version 1.0.1
           cp "$GITHUB_WORKSPACE/src/Kanti.Tts.Tests/Program.cs" .
           dotnet run -- "$GITHUB_WORKSPACE/test/sentences.txt" "$GITHUB_WORKSPACE/test/expected.txt"
+  publish:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: installed
+    runs-on: ubuntu-latest
+    permissions: {contents: read, id-token: write}
+    steps:
+      - uses: actions/setup-dotnet@v4
+        with: {dotnet-version: '8.0.x'}
+      - uses: actions/download-artifact@v4
+        with: {name: nupkg, path: pkg}
+      - uses: NuGet/login@v1
+        id: login
+        with: {user: kantiai}
+      - run: dotnet nuget push "pkg/*.nupkg" --source https://api.nuget.org/v3/index.json --api-key "$KEY"
+        env: {KEY: "${{ steps.login.outputs.NUGET_API_KEY }}"}
