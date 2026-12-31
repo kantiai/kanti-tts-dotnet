@@ -8,19 +8,13 @@
 
 ## Start
 
-1. Add our package feed once:
+1. In your project folder:
 
 ```sh
-dotnet nuget add source https://raw.githubusercontent.com/kantiai/kanti-tts-dotnet/main/feed/index.json --name kanti
+dotnet add package Kanti.Net
 ```
 
-2. In your project folder:
-
-```sh
-dotnet add package Kanti.Tts --version 1.0.1
-```
-
-3. In your program:
+2. In your program:
 
 ```csharp
 using Kanti.Tts;
