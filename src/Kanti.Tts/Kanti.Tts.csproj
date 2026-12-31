@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+    <PackageId>Kanti.Tts</PackageId>
+    <Version>1.0.1</Version>
+    <Authors>Kanti AI</Authors>
+    <Company>Kanti AI</Company>
+    <Description>A small English voice that speaks offline: text to speech (TTS) in 254 KB, engine and voice included. No API key and no server. Windows, macOS and Linux on x64 and Arm.</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageTags>tts;text-to-speech;speech;voice;speech-synthesis;offline;audio;accessibility;wav</PackageTags>
+    <PackageProjectUrl>https://kantiai.com/?utm_source=nuget&amp;utm_medium=listing</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/kantiai/kanti-sdk</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <!-- languages/dotnet/natives comes from the Native libraries workflow, one folder for each system. -->
+  <ItemGroup>
+    <None Include="..\natives\**\*.*" Pack="true" PackagePath="runtimes\%(RecursiveDir)native\%(Filename)%(Extension)" Visible="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\LICENSE" Pack="true" PackagePath="\" />
+    <None Include="..\NOTICE" Pack="true" PackagePath="\" />
+    <None Include="..\CMUDICT-LICENSE" Pack="true" PackagePath="\" />
+  </ItemGroup>
+</Project>

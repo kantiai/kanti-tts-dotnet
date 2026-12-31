@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>Kanti.Tts</id>
+    <version>1.0.1</version>
+    <authors>Kanti AI</authors>
+    <license type="expression">Apache-2.0</license>
+    <licenseUrl>https://licenses.nuget.org/Apache-2.0</licenseUrl>
+    <readme>README.md</readme>
+    <projectUrl>https://kantiai.com/?utm_source=nuget&amp;utm_medium=listing</projectUrl>
+    <description>A small English voice that speaks offline: text to speech (TTS) in 254 KB, engine and voice included. No API key and no server. Windows, macOS and Linux on x64 and Arm.</description>
+    <tags>tts text-to-speech speech voice speech-synthesis offline audio accessibility wav</tags>
+    <repository type="git" url="https://github.com/kantiai/kanti-sdk" commit="80a229487d6f9232ce17e2af29f3d06c2e488f18" />
+    <dependencies>
+      <group targetFramework="net8.0" />
+    </dependencies>
+  </metadata>
+</package>
