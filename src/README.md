@@ -9,7 +9,7 @@
 ## Install
 
 ```sh
-dotnet add package Kanti.Tts
+dotnet add package Kanti.Net
 ```
 
 It needs .NET 8 or later and carries the library for Windows, macOS and Linux (also Alpine), on x64 and Arm. To use your own build set `KANTI_LIB` to its full path.

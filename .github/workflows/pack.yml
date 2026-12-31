@@ -1,0 +1,40 @@
+name: Pack Kanti.Net
+on: {workflow_dispatch: {}, push: {branches: [kanti-net]}}
+permissions: {contents: read}
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: {dotnet-version: '8.0.x'}
+      - name: Take the native libraries from the tested 1.0.1 package
+        run: |
+          set -eu
+          mkdir -p /tmp/old src/natives && unzip -q feed/kanti.tts/1.0.1/kanti.tts.1.0.1.nupkg -d /tmp/old
+          for d in /tmp/old/runtimes/*; do mkdir -p "src/natives/$(basename "$d")"; cp "$d"/native/* "src/natives/$(basename "$d")/"; done
+          test "$(find src/natives -type f | wc -l)" = 8
+      - run: dotnet pack src/Kanti.Tts/Kanti.Tts.csproj -c Release -o out
+      - run: unzip -l out/Kanti.Net.1.0.1.nupkg && test "$(unzip -l out/Kanti.Net.1.0.1.nupkg | grep -c /native/)" = 8
+      - uses: actions/upload-artifact@v4
+        with: {name: nupkg, path: out/*.nupkg}
+  installed:
+    needs: pack
+    strategy:
+      fail-fast: false
+      matrix: {os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, windows-11-arm, macos-latest]}
+    runs-on: ${{ matrix.os }}
+    defaults: {run: {shell: bash}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: {dotnet-version: '8.0.x'}
+      - uses: actions/download-artifact@v4
+        with: {name: nupkg, path: pkg}
+      - name: Install the packed file and speak 50 sentences
+        run: |
+          dotnet nuget add source "$GITHUB_WORKSPACE/pkg" --name packed
+          cd "$RUNNER_TEMP" && dotnet new console -f net8.0 -o app && cd app
+          dotnet add package Kanti.Net --version 1.0.1
+          cp "$GITHUB_WORKSPACE/src/Kanti.Tts.Tests/Program.cs" .
+          dotnet run -- "$GITHUB_WORKSPACE/test/sentences.txt" "$GITHUB_WORKSPACE/test/expected.txt"

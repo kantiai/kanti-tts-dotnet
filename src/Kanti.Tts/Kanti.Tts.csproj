@@ -5,7 +5,8 @@
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 
-    <PackageId>Kanti.Tts</PackageId>
+    <PackageId>Kanti.Net</PackageId>
+    <Title>Kanti TTS for .NET</Title>
     <Version>1.0.1</Version>
     <Authors>Kanti AI</Authors>
     <Company>Kanti AI</Company>
@@ -13,8 +14,10 @@
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageTags>tts;text-to-speech;speech;voice;speech-synthesis;offline;audio;accessibility;wav</PackageTags>
     <PackageProjectUrl>https://kantiai.com/?utm_source=nuget&amp;utm_medium=listing</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/kantiai/kanti-sdk</RepositoryUrl>
+    <RepositoryUrl>https://github.com/kantiai/kanti-tts-dotnet</RepositoryUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
   </PropertyGroup>
 
   <!-- languages/dotnet/natives comes from the Native libraries workflow, one folder for each system. -->
@@ -24,6 +27,7 @@
 
   <ItemGroup>
     <None Include="..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\icon.png" Pack="true" PackagePath="\" />
     <None Include="..\LICENSE" Pack="true" PackagePath="\" />
     <None Include="..\NOTICE" Pack="true" PackagePath="\" />
     <None Include="..\CMUDICT-LICENSE" Pack="true" PackagePath="\" />
